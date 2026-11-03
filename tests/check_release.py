@@ -28,7 +28,7 @@ for n,ids in ((21,{'madinat','pai'}),(24,{'burj'})):
 assert {e['id'] for d in data['days'] for e in d['events']}==set(data['items'])-{'train'}, 'Nenhum passeio pode sair do roteiro'
 assert data['items']['base']['name'].startswith('Acoustic') and 'Peridot' not in data['items']['base']['name']
 assert all(leg['checked']!='OFFLINE' for legs in routes.values() for leg in legs), 'Rotas falsas do modo offline'
-assert len(photos)==45 and set(photos)==set(data['items'])
+assert len(photos)==46 and set(photos)==set(data['items'])
 for key,photo in photos.items():
     raw=base64.b64decode(photo['src'].split(',',1)[1],validate=True)
     assert raw.startswith(b'\xff\xd8') and raw.endswith(b'\xff\xd9'),key
@@ -41,11 +41,16 @@ for day in data['days']:
     for i,leg in enumerate(legs):
         assert (leg['a'],leg['b'])==(day['route'][i]['id'],day['route'][i+1]['id'])
         assert len(leg['coordinates'])>2 and leg['distance']>0
-assert sum(map(len,routes.values()))==69
+assert sum(map(len,routes.values()))==70
+d21=next(d for d in data['days'] if d['n']==21)
+assert [r['id'] for r in d21['route']]==['dxb','rove','millemiglia','madinat','pai','rove'], 'Mille Miglia na ida para Madinat'
+mm=next(e for e in d21['events'] if e['id']=='millemiglia')
+assert mm['time']=='15:45–16:45' and next(e for e in d21['events'] if e['id']=='pai')['time'].startswith('19:30')
+assert any('Ramadã' in a['title'] for a in data['items']['millemiglia']['alerts'])
 lunch_day=next(day for day in data['days'] if day['n']==20)
 assert any(e['id']=='huonglien' and e['time']=='12:30–13:45' for e in lunch_day['events'])
 assert [leg['b'] for leg in routes['20']][1:4]==['hoalo','huonglien','national']
 assert lunch_day['events'][-1]['id']=='han' and lunch_day['events'][-1]['time']=='20:15'
 assert next(e for e in lunch_day['events'] if e['id']=='spice')['time']=='18:00'
 assert '24 Le Van Huu' in data['items']['huonglien']['query']
-print('PASS: public artifact; light 14/02 with baggage pickup; Burj 24/02 and Madinat + Pai Thai 21/02; Acoustic base; no tour removed; 45 photos; 69 routed legs.')
+print('PASS: public artifact; light 14/02 with baggage pickup; Burj 24/02 and Madinat + Pai Thai 21/02; Acoustic base; Mille Miglia on the way to Madinat 21/02; no tour removed; 46 photos; 70 routed legs.')
