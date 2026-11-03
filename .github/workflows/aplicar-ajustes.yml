@@ -1,0 +1,52 @@
+name: Aplicar ajustes do roteiro
+
+# Calcula as rotas no servidor OSRM (inacessível no ambiente do Claude),
+# aplica os scripts pendentes, gera o index.html, roda os testes e
+# grava o resultado na própria branch. A publicação no master é feita depois.
+on:
+  push:
+    branches: [ajuste-acoustic-dia14]
+    paths: ['scripts/**', 'tests/**', '.github/workflows/aplicar-ajustes.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: aplicar-ajustes
+
+jobs:
+  aplicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ajuste-acoustic-dia14
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Dependências
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-dejavu-core
+          pip install --quiet pillow
+          npm ci
+      - name: Acoustic em Hanói e 14/02 sem compromissos
+        run: python scripts/aplicar_acoustic_dia14.py
+      - name: Mille Miglia na ida para Madinat em 21/02
+        run: python scripts/aplicar_mille_miglia.py
+      - name: Build e testes
+        run: |
+          python scripts/build.py
+          python tests/check_release.py
+          npm test
+      - name: Gravar resultado na branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898725+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Nada a gravar"; exit 0; fi
+          git commit -m "Aplica Acoustic, dia 14 leve e Mille Miglia em 21/02 com rotas calculadas"
+          git push origin HEAD:ajuste-acoustic-dia14
