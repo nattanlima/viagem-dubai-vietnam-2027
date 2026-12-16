@@ -17,7 +17,8 @@ for text in [html,(ROOT/'src/presentation.template').read_text('utf-8')]:
     assert '11–15/02' not in text
 
 day=next(d for d in data['days'] if d['n']==14)
-assert [r['id'] for r in day['route']]==['rove','mall','rove','dxb'], 'Dia 14 precisa ficar a pé perto do hotel'
+assert [r['id'] for r in day['route']]==['rove','mall','aquarium','rove','dxb'], 'Dia 14 precisa ficar a pé perto do hotel'
+assert all(r['profile'] in ('start','foot') for r in day['route'][:-1]) and day['route'][-1]['profile']=='car'
 assert not {'burj','madinat','pai'} & {e['id'] for e in day['events']}, 'Dia 14 sem compromissos marcados'
 assert any(e['id']=='rove' and e['time']=='11:30–12:00' for e in day['events'])
 assert any(e['id']=='rove' and e['time']=='22:15–23:15' and 'retirar' in e['duration'].replace('retirada','retirar') for e in day['events'])
@@ -28,7 +29,7 @@ for n,ids in ((21,{'madinat','pai'}),(24,{'burj'})):
 assert {e['id'] for d in data['days'] for e in d['events']}==set(data['items'])-{'train'}, 'Nenhum passeio pode sair do roteiro'
 assert data['items']['base']['name'].startswith('Acoustic') and 'Peridot' not in data['items']['base']['name']
 assert all(leg['checked']!='OFFLINE' for legs in routes.values() for leg in legs), 'Rotas falsas do modo offline'
-assert len(photos)==46 and set(photos)==set(data['items'])
+assert len(photos)==51 and set(photos)==set(data['items'])
 for key,photo in photos.items():
     raw=base64.b64decode(photo['src'].split(',',1)[1],validate=True)
     assert raw.startswith(b'\xff\xd8') and raw.endswith(b'\xff\xd9'),key
@@ -41,7 +42,7 @@ for day in data['days']:
     for i,leg in enumerate(legs):
         assert (leg['a'],leg['b'])==(day['route'][i]['id'],day['route'][i+1]['id'])
         assert len(leg['coordinates'])>2 and leg['distance']>0
-assert sum(map(len,routes.values()))==70
+assert sum(map(len,routes.values()))==79
 d21=next(d for d in data['days'] if d['n']==21)
 assert [r['id'] for r in d21['route']]==['dxb','rove','millemiglia','madinat','pai','rove'], 'Mille Miglia na ida para Madinat'
 mm=next(e for e in d21['events'] if e['id']=='millemiglia')
@@ -53,4 +54,12 @@ assert [leg['b'] for leg in routes['20']][1:4]==['hoalo','huonglien','national']
 assert lunch_day['events'][-1]['id']=='han' and lunch_day['events'][-1]['time']=='20:15'
 assert next(e for e in lunch_day['events'] if e['id']=='spice')['time']=='18:00'
 assert '24 Le Van Huu' in data['items']['huonglien']['query']
-print('PASS: public artifact; light 14/02 with baggage pickup; Burj 24/02 and Madinat + Pai Thai 21/02; Acoustic base; Mille Miglia on the way to Madinat 21/02; no tour removed; 46 photos; 70 routed legs.')
+ev=lambda n:{e['id']:e for e in next(d for d in data['days'] if d['n']==n)['events']}
+assert ev(14)['aquarium']['time']=='14:00–16:00'
+assert ev(24)['burj']['time'].startswith('17:30'), 'Burj no pôr do sol'
+assert {'palm','garden','global'} <= set(ev(22)), 'The View, Miracle Garden e Global Village em 22/02'
+d23=next(d for d in data['days'] if d['n']==23)
+assert [r['profile'] for r in d23['route']].count('train')==2 and {'mosque','marina','jbr','atelier'} <= set(ev(23))
+assert [l['duration'] for l in routes['23'] if l['profile']=='train']==[3840.0,3840.0]
+assert next(d for d in data['days'] if d['n']==25)['events'][0]['time']=='04:15–04:30'
+print('PASS: public artifact; 14/02 Aquarium on foot with baggage pickup and 23h15 airport transfer; Burj sunset 24/02; The View + Miracle Garden + Global Village 22/02; train to Abu Dhabi 23/02; Madinat + Pai Thai 21/02; Acoustic base; no tour removed; 51 photos; 79 routed legs.')

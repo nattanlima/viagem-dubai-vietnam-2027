@@ -7,8 +7,8 @@ Apresentação interativa de uma viagem a dois, com roteiro por dia, fotografias
 ## O que há no projeto
 
 - Quinze dias de viagem, entre 11 e 25 de fevereiro de 2027.
-- Fotos ou cartões ilustrativos de 46 locais, com ampliação e créditos.
-- Setenta trechos calculados para carro e caminhada, incluindo restaurantes, hotéis e aeroportos.
+- Fotos ou cartões ilustrativos de 51 locais, com ampliação e créditos.
+- Setenta e nove trechos calculados para carro, caminhada e trem, incluindo restaurantes, hotéis e aeroportos.
 - Mapa interativo com OpenFreeMap / OpenStreetMap, via MapLibre GL JS.
 - Avisos em vermelho para horários, reservas e restrições que exigem atenção.
 - Download de uma cópia da apresentação; roteiro e fotos disponíveis offline.
@@ -49,6 +49,26 @@ O Museu Nacional passa para 14h, a Ópera fica como parada breve opcional e o re
 | 19h30–21h30 | Jantar no Pai Thai |
 
 O **Mille Miglia** é um café-galeria independente dedicado à Ferrari, com um F1 da Scuderia exposto e memorabilia autografada. Fica na Sheikh Zayed Road, no caminho entre Downtown e Madinat. Google Maps informa 10h–20h todos os dias (consulta de 03/11/2026); o horário do Ramadã precisa ser confirmado. Se não abrir à tarde, a parada passa para as 10h de 22/02, na ida para a Marina.
+
+## Passeios de Dubai e reservas (revisão de 16/12/2026)
+
+| Data | Passeio | Horário | Comprar entre | Valor por adulto |
+| --- | --- | --- | --- | --- |
+| 13/02 sáb | Dubai Frame | 9h | 03/02 e 10/02 | AED 52,50 |
+| 14/02 dom | Dubai Aquarium & Underwater Zoo | 14h–16h | 30/01 e 07/02 | AED 199 |
+| 12, 14 e 24/02 | Dubai Mall + Fontes | noite, depois do iftar | não precisa | grátis |
+| 22/02 seg | The View at the Palm | 10h15 | 23/01 e 07/02 | a partir de AED 115 |
+| 22/02 seg | Dubai Miracle Garden | 15h15–17h45 | 15/02 e 19/02 | AED 100 |
+| 23/02 ter | Trem Etihad Rail (ida 13h14, volta 16h43) | 13h14–17h47 | a partir de ~26/01 | AED 39–59 por trecho |
+| 23/02 ter | Grande Mesquita Sheikh Zayed | 14h45–16h | passe online, 16/02 a 20/02 | AED 10 |
+| 24/02 qua | Museum of the Future (se reabrir) | 10h | 10/01 e 25/01, se à venda | AED 169 (antes do fechamento) |
+| 24/02 qua | Burj Khalifa, At the Top no pôr do sol | 17h30 | 10/01 e 25/01 | cerca de AED 219 |
+
+**Aeroporto.** 14/02: saída do hotel às 23h15, DXB T3 por volta de 23h40 (17 min sem trânsito); EK394 às 03h40, check-in a partir de ~00h40, imigração até 02h10, portão até 02h40. 25/02: saída às 04h15–04h30, DXB por volta de 04h50; EK247 às 08h05, portão até 07h05.
+
+**Cenários.** O Museu do Futuro está fechado desde 01/09/2026, com reabertura prevista para o 1º trimestre de 2027 sem data; se não reabrir, a manhã de 24/02 fica livre. Para o pôr do sol na Palm, o dia 22 inverte: Miracle Garden de manhã e The View às 17h. Para Abu Dhabi o dia inteiro com o Louvre, o dia 23 usa o trem das 7h14. O trem das 17h43 é o último de volta a Dubai.
+
+Os prazos são recomendações para garantir bons horários, não exigências oficiais. A viagem cai no Ramadã (início previsto em 08/02/2027): conferir horários especiais antes de comprar.
 
 ## Executar e editar
 
