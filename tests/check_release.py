@@ -9,8 +9,14 @@ data=read('data/itinerary.json')
 routes=read('data/routes.json')
 photos=read('data/photos.json')
 html=(ROOT/'index.html').read_text('utf-8')
+import re
+trip=json.loads(re.search(r'<script id="trip-data" type="application/json">(.*?)</script>',html,re.S).group(1).replace('<\\/','</'))
+assert len(html.encode())<400_000, 'index.html precisa continuar leve para abrir no celular'
+assert trip['data']==data, 'Roteiro embutido diferente de data/itinerary.json'
+assert (ROOT/'sw.js').exists() and (ROOT/'manifest.webmanifest').exists(), 'PWA: sw.js e manifest'
+for rel in trip['assets'].values(): assert (ROOT/rel).is_file(), rel
 assert not data.get('sheet'), 'Private spreadsheet link must not be published'
-for text in [html,(ROOT/'src/presentation.template').read_text('utf-8')]:
+for text in [html,(ROOT/'src/index.template.html').read_text('utf-8')]:
     assert 'docs.google.com/spreadsheets/' not in text
     assert 'C:/Users/' not in text and 'C:\\Users\\' not in text
     assert 'quarto mantido' not in text
@@ -30,10 +36,14 @@ assert {e['id'] for d in data['days'] for e in d['events']}==set(data['items'])-
 assert data['items']['base']['name'].startswith('Acoustic') and 'Peridot' not in data['items']['base']['name']
 assert all(leg['checked']!='OFFLINE' for legs in routes.values() for leg in legs), 'Rotas falsas do modo offline'
 assert len(photos)==51 and set(photos)==set(data['items'])
+assert set(trip['photos'])==set(photos)
 for key,photo in photos.items():
     raw=base64.b64decode(photo['src'].split(',',1)[1],validate=True)
     assert raw.startswith(b'\xff\xd8') and raw.endswith(b'\xff\xd9'),key
-    assert photo['src'] in html and photo['source'].startswith('https://')
+    assert photo['source'].startswith('https://')
+    for size in ('thumb','full'):
+        out=(ROOT/trip['photos'][key][size]).read_bytes()
+        assert out.startswith(b'\xff\xd8') and out.endswith(b'\xff\xd9'),(key,size)
 for day in data['days']:
     if day['n']==11:continue
     legs=routes[str(day['n'])]
@@ -62,4 +72,4 @@ d23=next(d for d in data['days'] if d['n']==23)
 assert [r['profile'] for r in d23['route']].count('train')==2 and {'mosque','marina','jbr','atelier'} <= set(ev(23))
 assert [l['duration'] for l in routes['23'] if l['profile']=='train']==[3840.0,3840.0]
 assert next(d for d in data['days'] if d['n']==25)['events'][0]['time']=='04:15–04:30'
-print('PASS: public artifact; 14/02 Aquarium on foot with baggage pickup and 23h15 airport transfer; Burj sunset 24/02; The View + Miracle Garden + Global Village 22/02; train to Abu Dhabi 23/02; Madinat + Pai Thai 21/02; Acoustic base; no tour removed; 51 photos; 79 routed legs.')
+print('PASS: public artifact; 14/02 Aquarium on foot with baggage pickup and 23h15 airport transfer; Burj sunset 24/02; The View + Miracle Garden + Global Village 22/02; train to Abu Dhabi 23/02; Madinat + Pai Thai 21/02; Acoustic base; no tour removed; 51 photos as files; 79 routed legs; light PWA shell.')
