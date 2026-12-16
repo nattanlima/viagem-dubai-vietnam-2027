@@ -539,9 +539,9 @@ CARDS = {
     'mbz': ('ABU DHABI · 23/02', 'Estação MBZ City', 'Etihad Rail · perto do Dalma Mall', [('14h18', 'chegada'), ('15–20 min', 'até a mesquita'), ('17h43', 'último trem')]),
 }
 COMMONS = {
-    'palm': (['The View at the Palm', 'The Palm Tower Dubai', 'Palm Jumeirah aerial view'], ('palm',)),
+    'palm': (['The Palm Tower Dubai', 'Palm Jumeirah aerial view', 'Palm Jumeirah from above'], ('palm tower', 'palm jumeirah', 'palm_jumeirah')),
     'aquarium': (['Dubai Aquarium Underwater Zoo tunnel', 'Dubai Aquarium Dubai Mall'], ('aquarium',)),
-    'mosque': (['Sheikh Zayed Grand Mosque Abu Dhabi', 'Sheikh Zayed Mosque'], ('zayed', 'mosque')),
+    'mosque': (['Sheikh Zayed Grand Mosque', 'Sheikh Zayed Mosque Abu Dhabi', 'Grand Mosque Abu Dhabi'], ('zayed', 'grand mosque')),
 }
 FREE = re.compile(r'^(CC BY(-SA)? [0-9.]+|CC0|Public domain)', re.I)
 
@@ -564,6 +564,7 @@ def commons_photo(key):
             lic = meta.get('LicenseShortName', {}).get('value', '')
             title = page.get('title', '')
             if info.get('mime') != 'image/jpeg' or not FREE.match(lic) or not any(w in title.lower() for w in words):
+                print(f'  descartada: {title[:70]} · {info.get("mime")} · {lic}')
                 continue
             req = urllib.request.Request(info['thumburl'], headers=UA)
             with urllib.request.urlopen(req, timeout=60) as res:
@@ -634,6 +635,13 @@ def fetch(a, b, profile):
         'snaps': [w['distance'] for w in js['waypoints']], 'ferries': [],
         'source': url, 'streets': streets[:10], 'checked': TODAY,
     }
+    if leg['distance'] < 30 or len(leg['coordinates']) < 3:
+        # Os dois pontos caem na mesma via (ex.: dentro do Dubai Mall): trecho interno em linha reta.
+        import math
+        dx = (pb[0] - pa[0]) * 111320 * math.cos(math.radians((pa[1] + pb[1]) / 2)); dy = (pb[1] - pa[1]) * 110540
+        dist = max(round(math.hypot(dx, dy) * 1.3, 1), 50.0)
+        leg.update({'coordinates': [list(pa), [(pa[0] + pb[0]) / 2, (pa[1] + pb[1]) / 2], list(pb)], 'distance': dist,
+                    'duration': round(dist / 1.2, 1), 'streets': ['Trecho interno, sem rota mapeada'], 'snaps': [0, 0]})
     if profile == 'train':
         leg.update({'duration': TRAIN_MIN * 60.0, 'streets': ['Etihad Rail'], 'source': RAIL, 'snaps': [0, 0]})
     return leg
