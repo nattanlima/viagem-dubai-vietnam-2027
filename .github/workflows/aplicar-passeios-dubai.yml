@@ -1,0 +1,50 @@
+name: Aplicar passeios de Dubai
+
+# Calcula rotas (OSRM), estações (Nominatim) e fotos (Wikimedia Commons), que o
+# ambiente do Claude não alcança; aplica o script, gera o index.html, roda os
+# testes e grava o resultado na própria branch. Mesmo padrão de aplicar-ajustes.yml.
+on:
+  push:
+    branches: [passeios-dubai-fev27]
+    paths: ['scripts/aplicar_passeios_dubai.py', 'tests/**', '.github/workflows/aplicar-passeios-dubai.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: aplicar-passeios-dubai
+
+jobs:
+  aplicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: passeios-dubai-fev27
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Dependências
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-dejavu-core
+          pip install --quiet pillow
+          npm ci
+      - name: Passeios de Dubai
+        run: python scripts/aplicar_passeios_dubai.py
+      - name: Build e testes
+        run: |
+          python scripts/build.py
+          python tests/check_release.py
+          npm test
+      - name: Gravar resultado na branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898725+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Nada a gravar"; exit 0; fi
+          git commit -m "Aplica passeios de Dubai com rotas, estações e fotos calculadas"
+          git push origin HEAD:passeios-dubai-fev27
