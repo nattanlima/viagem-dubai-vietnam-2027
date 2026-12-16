@@ -1,6 +1,6 @@
 # Dubai e Vietnã · fevereiro de 2027
 
-Apresentação interativa de uma viagem a dois, com roteiro por dia, fotografias dos locais, trajetos pelas ruas e avisos de horário, acesso e reserva.
+Roteiro de bolso de uma viagem a dois, feito para usar no celular durante a viagem: tela **Hoje** com a atividade atual e a próxima, roteiro em linha do tempo, mapa do dia, central de **Reservas** com prazos e as informações de voos, hotéis e Ramadã. Funciona offline e pode ser instalado na tela inicial.
 
 **[Abrir a apresentação](https://nattanlima.github.io/viagem-dubai-vietnam-2027/)**
 
@@ -11,7 +11,10 @@ Apresentação interativa de uma viagem a dois, com roteiro por dia, fotografias
 - Setenta e nove trechos calculados para carro, caminhada e trem, incluindo restaurantes, hotéis e aeroportos.
 - Mapa interativo com OpenFreeMap / OpenStreetMap, via MapLibre GL JS.
 - Avisos em vermelho para horários, reservas e restrições que exigem atenção.
-- Download de uma cópia da apresentação; roteiro e fotos disponíveis offline.
+- Abas embaixo: Hoje · Roteiro · Mapa · Reservas · Mais.
+- Funciona sem internet depois da primeira visita (PWA). Em Mais → Offline dá para salvar tudo no celular.
+- Reservas marcadas ficam no celular e podem ser enviadas por link para quem viaja junto.
+- Para ver como o app fica num dia da viagem, abra com `?agora=2027-02-22T16:00:00%2B04:00`.
 
 O mapa completo e os links externos precisam de internet. Tempos de deslocamento não incluem trânsito ao vivo, filas ou esperas. Hotéis, mesas e ingressos apresentados como propostas continuam sujeitos a confirmação.
 
@@ -72,22 +75,24 @@ Os prazos são recomendações para garantir bons horários, não exigências of
 
 ## Executar e editar
 
-O arquivo `index.html` é uma distribuição completa, com bibliotecas, fotos e dados incorporados. Pode ser aberto diretamente no navegador ou servido localmente:
+O `index.html` é a casca do app (~200 KB) com o roteiro embutido. Fotos, trajetos completos, o mapa simplificado e as bibliotecas do mapa ficam em `assets/` e só são baixados quando usados. `sw.js` e `manifest.webmanifest` fazem o app abrir offline e ser instalável.
 
 ```sh
-python -m http.server 8000 --bind 127.0.0.1
-```
-
-Abra `http://127.0.0.1:8000/`. Para editar, altere os arquivos em `src/` e `data/`, depois gere novamente:
-
-```sh
+pip install pillow          # opcional: redimensiona as fotos
 python scripts/build.py
 python tests/check_release.py
 npm ci
 npm test
+python -m http.server 8000 --bind 127.0.0.1
 ```
 
-`data/itinerary.json` define o roteiro; `data/routes.json` contém os percursos já calculados. Uma alteração de pontos ou ordem de visita requer atualizar também as rotas. O build não consulta serviços de roteamento nem faz reservas.
+Abra `http://127.0.0.1:8000/`. Para editar, altere os arquivos em `src/` e `data/` e gere novamente:
+
+- `data/itinerary.json`: roteiro (dias, paradas, alertas, prazos); `data/routes.json`: percursos já calculados.
+- `src/app.js`, `src/app.css`, `src/index.template.html`: o app; `src/sw.template.js`: o modo offline.
+- `src/content/*.html` e `src/content/extras.json`: textos de Hotéis, Ramadã, Decisões, voos e lista do casal.
+
+Uma alteração de pontos ou ordem de visita requer atualizar também as rotas. O build não consulta serviços de roteamento nem faz reservas. Os scripts `scripts/aplicar_*.py` são migrações antigas do roteiro, já aplicadas.
 
 ## Fontes e conteúdo público
 

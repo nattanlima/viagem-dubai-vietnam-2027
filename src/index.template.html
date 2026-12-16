@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dubai & Hanói · fevereiro de 2027</title>
+<meta name="description" content="Roteiro de bolso: Dubai e Hanói, 11 a 25 de fevereiro de 2027.">
+<meta name="theme-color" content="#f7f5ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121c1f" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dubai & Hanói">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<style>__CSS__</style>
+</head><body>
+<header class="appbar"><div class="appbar-in"><div id="appbar-title" class="appbar-title">Dubai &amp; Hanói <span>· fev 2027</span></div><span id="net" class="net" role="status"></span></div></header>
+<main id="app">
+<section id="v-hoje" class="view" aria-labelledby="t-hoje"><h1 id="t-hoje" class="sr">Hoje</h1><div id="hoje-box"></div></section>
+<section id="v-roteiro" class="view" hidden aria-labelledby="t-roteiro"><h1 id="t-roteiro" class="sr">Roteiro</h1>
+  <div class="strip-wrap"><div id="days" class="days" role="tablist" aria-label="Dias da viagem"></div></div>
+  <div id="day" class="day"></div>
+</section>
+<section id="v-mapa" class="view view-map" hidden aria-labelledby="t-mapa"><h1 id="t-mapa" class="sr">Mapa</h1>
+  <div class="map-top"><button id="map-prev" class="icon-btn" aria-label="Dia anterior">‹</button><div id="map-day" class="map-day"></div><button id="map-next" class="icon-btn" aria-label="Próximo dia">›</button></div>
+  <div id="map" class="map"></div>
+  <div id="map-status" class="map-status" role="status"></div>
+  <div id="legs" class="legs" aria-label="Trechos do dia"></div>
+</section>
+<section id="v-reservas" class="view" hidden aria-labelledby="t-reservas"><h1 id="t-reservas" class="sr">Reservas</h1><div id="res-box"></div></section>
+<section id="v-mais" class="view" hidden aria-labelledby="t-mais"><h1 id="t-mais" class="sr">Mais</h1>
+  <div id="mais-menu" class="menu"></div>
+  <div id="mais-page" hidden>
+    <button class="back" data-go="mais">‹ Mais</button>
+    <div data-page="voos" hidden><h2>Voos</h2><div id="flights"></div><p class="small">Todos os horários são locais. Acompanhar eventuais alterações da companhia.</p><h3 class="mt">Três cuidados que mudam o plano</h3>__CUIDADOS__</div>
+    <div data-page="hoteis" hidden class="legacy">__HOTELS__</div>
+    <div data-page="ramada" hidden class="legacy">__RAMADAN__</div>
+    <div data-page="decisoes" hidden class="legacy">__REVIEW__</div>
+    <div data-page="resumo" hidden><h2>A viagem em três partes</h2><div class="legacy">__FASES__</div><div class="notes" id="notes"></div></div>
+    <div data-page="creditos" hidden><h2>Créditos das fotos e mapas</h2><div id="credits" class="credit"></div></div>
+    <div data-page="sobre" hidden><h2>Offline e atualização</h2><div id="sobre"></div></div>
+  </div>
+</section>
+</main>
+<nav class="tabbar" aria-label="Seções">
+  <button data-tab="hoje"><span aria-hidden="true">☀︎</span>Hoje</button>
+  <button data-tab="roteiro"><span aria-hidden="true">☰</span>Roteiro</button>
+  <button data-tab="mapa"><span aria-hidden="true">⌖</span>Mapa</button>
+  <button data-tab="reservas"><span aria-hidden="true">✓</span>Reservas<b id="res-badge" class="tab-badge" hidden></b></button>
+  <button data-tab="mais"><span aria-hidden="true">⋯</span>Mais</button>
+</nav>
+<dialog id="sheet" class="sheet" aria-labelledby="sheet-title"><div class="sheet-grip" aria-hidden="true"></div><button class="sheet-close" id="sheet-close" aria-label="Fechar">×</button><div id="sheet-body"></div></dialog>
+<dialog id="show" class="show"><button class="sheet-close" id="show-close" aria-label="Fechar">×</button><div id="show-body"></div></dialog>
+<dialog id="photo" class="photo"><button class="sheet-close" id="photo-close" aria-label="Fechar foto">×</button><img id="photo-img" alt=""><p id="photo-cap" class="small"></p></dialog>
+<div id="toast" role="status" hidden></div>
+<script id="trip-data" type="application/json">__TRIP__</script>
+<script id="travel-app">__APP__</script>
+</body></html>
